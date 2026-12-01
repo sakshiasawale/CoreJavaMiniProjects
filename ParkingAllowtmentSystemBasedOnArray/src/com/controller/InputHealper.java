@@ -47,7 +47,7 @@ public class InputHealper {
             System.out.println("|----------------------------|");
             System.out.println("|8. Delete File              |");
             System.out.println("|----------------------------|");
-            System.out.println("|9. Exit                    |");
+            System.out.println("|9. Exit                     |");
             System.out.println("|----------------------------|");
 
             System.out.println();

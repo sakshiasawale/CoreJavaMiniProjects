@@ -6,6 +6,7 @@ import java.util.Scanner;
 import com.fileoperation.FileOpreration;
 import com.model.Vehicle;
 import com.serviceimpl.ParkingLotInterface;
+import com.validation.Validation;
 
 public class Parking implements ParkingLotInterface {
 
@@ -15,17 +16,28 @@ public class Parking implements ParkingLotInterface {
 
 	Scanner sc = new Scanner(System.in);
 
+
 	@Override
 	public void addVehicle() {
 
 		
 		Vehicle vehicle = new Vehicle();
-		System.out.println("Enter Your Vehicle No : ");
-		vehicle.setVehicle_no(sc.next());
-		System.out.println("Enter Your Vehicle Owner Name : ");
-		vehicle.setOwner_name(sc.next());
-		System.out.println("Enter Your Vehicle Type : ");
-		vehicle.setVehicle_type(sc.next());
+		
+//		System.out.println("Enter Your Vehicle No : ");
+		String vehicle_no = Validation.vehicle_no();
+		vehicle.setVehicle_no(vehicle_no);
+		
+		
+//		System.out.println("Enter Your Vehicle Owner Name : ");
+		String owner_name = Validation.owner_name();
+		vehicle.setOwner_name(owner_name);
+		
+		
+//		System.out.println("Enter Your Vehicle Type : ");
+		
+		String vehicle_type = Validation.vehicle_type();
+		vehicle.setVehicle_type(vehicle_type);
+		
 		parkingSpaces[count]=vehicle;
 		count++;
 		
