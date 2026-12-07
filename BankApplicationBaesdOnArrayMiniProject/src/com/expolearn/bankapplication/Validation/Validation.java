@@ -1,138 +1,146 @@
+
 package com.expolearn.bankapplication.Validation;
 
 import java.util.Scanner;
 
 public class Validation {
 
-    static Scanner sc = new Scanner(System.in);
+	public static final Scanner sc = new Scanner(System.in);
 
-    public static long getAccountNumber() {
+	// Generate Account Number
+	public static long getAccountNumber() {
 
-        long accountNumber = (long) (Math.random() * Math.pow(10, 11));
+		long accountNumber = (long) (Math.random() * Math.pow(10, 11));
 
-        return accountNumber;
-    }
+		return accountNumber;
+	}
 
-    public static String name() {
+	// Validate Contact Number
+	public static long getcontactNumber() {
 
-        while (true) {
+		while (true) {
 
-            System.out.println("Enter Your Name :");
+			System.out.println("Enter Your Contact Number:");
 
-            String name = sc.nextLine().trim();
+			String number = sc.nextLine().trim();
 
-            String regex = "^[A-Za-z ]+$";
+			if (number.matches("[6-9][0-9]{9}")) {
 
-            if (!name.isEmpty() && name.matches(regex)) {
+				return Long.parseLong(number);
 
-                return name;
-            }
+			} else {
 
-            System.out.println("Invalid Name. Please Try Again.");
-        }
-    }
+				System.out.println("Invalid Contact Number. Please Try Again.");
+			}
+		}
+	}
 
-    public static String adharcardNumber() {
+	// Validate PAN Card
+	public static String pancardNumber() {
 
-        while (true) {
+		while (true) {
 
-            System.out.println("Enter Your Aadhaar Card Number :");
+			System.out.println("Enter Your PAN Card Number:");
 
-            String adharNo = sc.nextLine().trim();
+			String panNo = sc.nextLine().trim().toUpperCase();
 
-            String regex = "[2-9][0-9]{3} [0-9]{4} [0-9]{4}";
+			String regex = "[A-Z]{5}[0-9]{4}[A-Z]";
 
-            if (adharNo.matches(regex)) {
+			if (panNo.matches(regex)) {
 
-                return adharNo;
-            }
+				return panNo;
+			}
 
-            System.out.println("Invalid Aadhaar Card Number. Please Try Again.");
-        }
-    }
+			System.out.println("Invalid PAN Card Number. Please Try Again.");
+		}
+	}
 
-    public static String pancardNumber() {
+	// Validate Aadhaar Number
+	public static String adharcardNumber() {
 
-        while (true) {
+		while (true) {
 
-            System.out.println("Enter Your PAN Card Number :");
+			System.out.println("Enter Your Aadhaar Card Number:");
 
-            String panNo = sc.nextLine().trim().toUpperCase();
+			String adharNo = sc.nextLine().trim();
 
-            String regex = "[A-Z]{5}[0-9]{4}[A-Z]";
+			String regex = "[2-9][0-9]{11}";
 
-            if (panNo.matches(regex)) {
+			if (adharNo.matches(regex)) {
 
-                return panNo;
-            }
+				return adharNo;
+			}
 
-            System.out.println("Invalid PAN Card Number. Please Try Again.");
-        }
-    }
+			System.out.println("Invalid Aadhaar Number. Please Try Again.");
+		}
+	}
 
-    public static long getcontactNumber() {
+	// Validate Name
+	public static String name() {
 
-        while (true) {
+		while (true) {
 
-            System.out.println("Enter Your Contact Number :");
+			System.out.println("Enter Your Name:");
 
-            String contact = sc.nextLine().trim();
+			String name = sc.nextLine().trim();
 
-            String regex = "[6-9][0-9]{9}";
+			String regex = "^[A-Za-z ]+$";
 
-            if (contact.matches(regex)) {
+			if (!name.isEmpty() && name.matches(regex)) {
 
-                return Long.parseLong(contact);
-            }
+				return name;
+			}
 
-            System.out.println("Invalid Contact Number. Please Try Again.");
-        }
-    }
+			System.out.println("Invalid Name. Please Try Again.");
+		}
+	}
 
-    public static String email() {
+	// Validate Email
+	public static String email() {
 
-        while (true) {
+		while (true) {
 
-            System.out.println("Enter Your Email :");
+			System.out.println("Enter Your Email:");
 
-            String email = sc.nextLine().trim();
+			String email = sc.nextLine().trim();
 
-            String regex = "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}";
+			String regex = "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}";
 
-            if (email.matches(regex)) {
+			if (email.matches(regex)) {
 
-                return email;
-            }
+				return email;
+			}
 
-            System.out.println("Invalid Email. Please Try Again.");
-        }
-    }
+			System.out.println("Invalid Email. Please Try Again.");
+		}
+	}
 
-    public static double accountBalance() {
+	// Validate Account Balance
+	public static double accountBalance() {
 
-        while (true) {
+		while (true) {
 
-            System.out.println("Enter Your Account Balance :");
+			System.out.println("Enter Your Account Balance:");
 
-            String balanceInput = sc.nextLine().trim();
+			String input = sc.nextLine().trim();
 
-            try {
+			try {
 
-                double balance = Double.parseDouble(balanceInput);
+				double balance = Double.parseDouble(input);
 
-                if (balance > 500) {
+				if (balance > 500) {
 
-                    System.out.println("Account Balance is : " + balance);
+					return balance;
 
-                    return balance;
-                }
+				} else {
 
-                System.out.println("Account Balance Should Be Greater Than 500.");
+					System.out.println("Account Balance Must Be Greater Than 500");
+				}
 
-            } catch (NumberFormatException e) {
+			} catch (NumberFormatException e) {
 
-                System.out.println("Invalid Balance. Please Enter a Valid Number.");
-            }
-        }
-    }
+				System.out.println("Invalid Balance. Please Enter Numbers Only.");
+			}
+		}
+	}
 }

@@ -43,6 +43,7 @@ public class AdminController {
 			System.out.println();
 			System.out.println("----Enter Your Choice Between 1 to 7 ----");
 
+			try {
 			int ch = sc.nextInt();
 			sc.nextLine();
 			switch (ch) {
@@ -78,9 +79,13 @@ public class AdminController {
 				System.out.println("Your Choice is Wrong Please Correct Your Choice From 1 to 7 Number ");
 				break;
 			}
-		}
+			}
+		
+		catch(Exception e){
 		System.out.println("Thank you visit for again !!!!!");
 		sc.close();
+		}
+		}
 	}
 
 }
